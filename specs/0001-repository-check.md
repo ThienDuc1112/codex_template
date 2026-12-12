@@ -11,7 +11,7 @@ This spec describes the checker that ships with the template. It is a real spec 
 
 ## Intent
 
-Every convention of this repository (routers, mirrors, skills, the bundle, specs) is only worth something while it holds. A maintainer runs one command and learns every place where the layout has drifted, so drift is caught in the pull request that causes it and not by an agent that silently reads the wrong instructions.
+Every convention of this repository (Codex instructions, skills, the bundle, specs) is only worth something while it holds. A maintainer runs one command and learns every place where the layout has drifted, so drift is caught in the pull request that causes it and not by an agent that silently reads the wrong instructions.
 
 ## User scenarios
 
@@ -21,19 +21,13 @@ Every convention of this repository (routers, mirrors, skills, the bundle, specs
 - Given a repository with several kinds of drift, when the check runs, then it reports all of them in one run.
 - Given a Markdown file without frontmatter in a raw or scratch folder, when the check runs, then it is not reported.
 
-### Instruction drift is reported (P1)
+### Codex instructions and skills (P1)
 
-- Given a `CLAUDE.md` with content beyond `@AGENTS.md`, when the check runs, then it names that router and fails.
-- Given an `AGENTS.md` without a `CLAUDE.md` next to it, when the check runs, then it names the missing router and fails.
-- Given a pattern rule whose mirror lists different globs, when the check runs, then it names the mirror and fails.
-- Given a mirror whose body repeats the rule instead of pointing at it, when the check runs, then it names the mirror and fails.
-- Given a mirror without a pattern rule as its source, when the check runs, then it names the mirror and fails.
-
-### Skill and tool drift is reported (P1)
-
+- Given a missing root `AGENTS.md`, when the check runs, then it names that file and fails.
+- Given an empty root or nested `AGENTS.md`, when the check runs, then it names that file and fails.
+- Given nested instructions without agent adapters, when the check runs, then it succeeds.
+- Given a missing shared skills folder, when the check runs, then it names the folder and fails.
 - Given a skill whose `name` differs from its folder, when the check runs, then it names the skill and fails.
-- Given a missing link from a harness-specific path to the shared file, when the check runs, then it names the path and fails.
-- Given an MCP server without a URL or command, when the check runs, then it names the server and fails.
 
 ### Bundle drift is reported (P1)
 
@@ -57,11 +51,11 @@ The key words MUST, SHOULD and MAY are to be interpreted as described in RFC 211
 - FR-001: The check MUST report every finding of a run, not only the first.
 - FR-002: The check MUST fail when any finding exists and succeed when none does.
 - FR-003: Each finding MUST name the file it concerns and SHOULD say what to do about it.
-- FR-004: The check MUST verify that every `AGENTS.md` has a `CLAUDE.md` next to it whose only content is `@AGENTS.md`.
-- FR-005: The check MUST verify that every pattern rule has a mirror with identical globs and a body of at most 60 words that names the rule's file, and that every mirror has a rule.
-- FR-006: The check MUST verify that the shared skills folder and the shared MCP file are linked, or identically copied, for the harnesses that need their own path.
+- FR-004: The check MUST require a root `AGENTS.md` and nonempty instructions in every `AGENTS.md`.
+- FR-005: The check MUST accept root and nested instructions without routers, mirrors or symlinks for other agents.
+- FR-006: The check MUST require the shared `.agents/skills/` folder.
 - FR-007: The check MUST verify that every skill has a `SKILL.md` with a `description` and a `name` equal to its folder, in lowercase letters, digits and single hyphens.
-- FR-008: The check MUST verify that the MCP file uses the `mcpServers` key and that every server has a known type and the URL or command that type needs.
+- FR-008: Retired by ADR 0009; shared MCP JSON validation is outside the Codex repository checker.
 - FR-009: The check MUST verify that every page of the bundle, the glossary and every spec carry frontmatter with a `type` and, when set, a `status` of draft, stable or deprecated; that every page is listed in its nearest index; that indexes hold only headings and entries whose local links resolve; and that the log is newest first with a linked page in every entry.
 - FR-010: The check MUST verify that every spec has a status, and that every approved spec has the required sections in order, unique requirement and success-criterion numbers, and no open clarification.
 - FR-011: The check MUST skip dependency, cache, scratch and raw folders.
@@ -78,4 +72,4 @@ Fixing findings automatically; checking the content or quality of pages; validat
 
 ## Decisions
 
-- [ADR 0001](../docs/adr/0001-agents-md-is-the-source-of-truth.md), [0002](../docs/adr/0002-pattern-rules-have-one-source-and-a-mirror.md), [0003](../docs/adr/0003-symlinks-for-skills-and-cursor-mcp.md), [0005](../docs/adr/0005-docs-is-the-okf-bundle.md), [0007](../docs/adr/0007-one-spec-file-per-feature.md)
+- [ADR 0009](../docs/adr/0009-codex-only.md), [0005](../docs/adr/0005-docs-is-the-okf-bundle.md), [0007](../docs/adr/0007-one-spec-file-per-feature.md)

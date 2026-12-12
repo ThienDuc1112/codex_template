@@ -3,7 +3,8 @@ type: Architecture Decision Record
 title: "Pattern-scoped rules have one source and one mirror"
 description: "Pattern-scoped rules have one source and one mirror."
 generated: { by: claude-code/claude-opus-5-5, at: 2026-11-17T12:00:00Z }
-status: stable
+status: deprecated
+superseded_by: 0009
 ---
 # Pattern-scoped rules have one source and one mirror
 

@@ -3,7 +3,6 @@
 Each test builds a minimal conforming repository in a temporary folder, breaks one thing, and runs the
 check. The fixture does not depend on this repository's own pages, so they can be replaced freely.
 """
-import os
 import sys
 import tempfile
 import unittest
@@ -45,12 +44,8 @@ Nothing.
 """
 FIXTURE = {
     "AGENTS.md": "# Example\n",
-    "CLAUDE.md": "@AGENTS.md\n",
     "GLOSSARY.md": PAGE.format(type="Glossary", title="Glossary"),
     ".agents/skills/verify/SKILL.md": "---\nname: verify\ndescription: Run the checks.\n---\n# Verify\n",
-    ".github/instructions/tests.instructions.md": "---\napplyTo: \"**/tests/**\"\n---\n# Tests\n",
-    ".claude/rules/tests.md": "---\npaths:\n  - \"**/tests/**\"\n---\nThe rules are in `.github/instructions/tests.instructions.md`.\n",
-    ".mcp.json": '{"mcpServers": {"github": {"type": "http", "url": "https://example.com/mcp/"}}}\n',
     "docs/index.md": "---\nokf_version: \"0.2\"\n---\n# Knowledge\n\n* [Guide](guide.md) - how it is kept.\n* [Decisions](adr/index.md) - the ADRs.\n* [Log](log.md) - changes.\n",
     "docs/guide.md": PAGE.format(type="Guide", title="Guide"),
     "docs/log.md": "# Log\n\n## 2026-02-01\n\n* **Update**: [guide](guide.md)\n\n## 2026-01-01\n\n* **Creation**: [index](index.md)\n",
@@ -66,9 +61,6 @@ class RepositoryCheck(unittest.TestCase):
         self.root = Path(self.tmp.name)
         for rel, text in FIXTURE.items():
             self.write(rel, text)
-        os.symlink("../.agents/skills", self.root / ".claude" / "skills")
-        (self.root / ".cursor").mkdir()
-        os.symlink("../.mcp.json", self.root / ".cursor" / "mcp.json")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -92,37 +84,27 @@ class RepositoryCheck(unittest.TestCase):
     def test_a_consistent_repository_passes(self):
         self.assertEqual(check(self.root), [])
 
-    def test_a_router_with_content_is_reported(self):
-        self.write("CLAUDE.md", "@AGENTS.md\n\nAlways use tabs.\n")
-        self.assertFinding("CLAUDE.md", "only `@AGENTS.md`")
+    def test_a_missing_root_agents_md_is_reported(self):
+        (self.root / "AGENTS.md").unlink()
+        self.assertFinding("AGENTS.md", "missing")
 
-    def test_an_agents_md_without_router_is_reported(self):
-        self.write("app/AGENTS.md", "# app\n")
-        self.assertFinding("app/AGENTS.md", "no CLAUDE.md router")
+    def test_empty_instructions_are_reported(self):
+        self.write("app/AGENTS.md", "  \n")
+        self.assertFinding("app/AGENTS.md", "must not be empty")
 
-    def test_a_mirror_with_different_globs_is_reported(self):
-        self.edit(".claude/rules/tests.md", "**/tests/**", "**/test/**")
-        self.assertFinding(".claude/rules/tests.md", "differ from applyTo")
+    def test_nested_instructions_without_adapters_pass(self):
+        self.write("app/AGENTS.md", "# App instructions\n")
+        self.assertEqual(check(self.root), [])
 
-    def test_a_mirror_that_repeats_the_rule_is_reported(self):
-        self.edit(".claude/rules/tests.md", "The rules are", "word " * 70 + "The rules are")
-        self.assertFinding(".claude/rules/tests.md", "a mirror is a pointer")
-
-    def test_a_mirror_without_source_is_reported(self):
-        self.write(".claude/rules/api.md", "---\npaths:\n  - \"api/**\"\n---\nSee `.github/instructions/api.instructions.md`.\n")
-        self.assertFinding(".claude/rules/api.md", "no source")
+    def test_a_missing_skills_folder_is_reported(self):
+        (self.root / ".agents/skills/verify/SKILL.md").unlink()
+        (self.root / ".agents/skills/verify").rmdir()
+        (self.root / ".agents/skills").rmdir()
+        self.assertFinding(".agents/skills", "missing")
 
     def test_a_skill_whose_name_differs_from_its_folder_is_reported(self):
         self.edit(".agents/skills/verify/SKILL.md", "name: verify", "name: check")
         self.assertFinding(".agents/skills/verify/SKILL.md", "must equal the folder name")
-
-    def test_a_broken_link_for_a_harness_is_reported(self):
-        (self.root / ".cursor" / "mcp.json").unlink()
-        self.assertFinding(".cursor/mcp.json", "missing")
-
-    def test_an_mcp_server_without_a_target_is_reported(self):
-        self.write(".mcp.json", '{"mcpServers": {"github": {"type": "http"}}}\n')
-        self.assertFinding(".mcp.json", "needs a url")
 
     def test_an_unlisted_page_is_reported(self):
         self.write("docs/runbook.md", PAGE.format(type="Runbook", title="Runbook"))
@@ -166,7 +148,7 @@ class RepositoryCheck(unittest.TestCase):
         self.assertEqual(check(self.root), [])
 
     def test_the_check_reports_every_finding_of_a_run(self):
-        self.write("CLAUDE.md", "content\n")
+        self.write("AGENTS.md", "\n")
         self.edit("docs/guide.md", "type: Guide\n", "")
         self.assertGreaterEqual(len(check(self.root)), 2)
 

@@ -1,10 +1,9 @@
-# Agent Package Manager manifest. `apm install` deploys the skills below into the cross-tool
+# Agent Package Manager manifest. `apm install` deploys the skills below into the
 # .agents/skills/ folder and writes apm.lock.yaml; both are committed, so a clone works without APM.
-# Claude Code reads them through the .claude/skills symlink. AGENTS.md is written by hand: do not
-# use `apm compile`. Update the pin with care: the skills' paths and file names move upstream.
+# Codex uses .agents/skills directly. AGENTS.md is maintained by hand; avoid `apm compile`. Update the pin with care: the skills' paths and file names move upstream.
 name: agentic-repo-template
 version: 0.2.0
-description: Repository layout for coding agents
+description: Repository layout for Codex
 targets:
   - agent-skills
 dependencies:

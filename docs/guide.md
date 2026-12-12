@@ -56,7 +56,7 @@ A page without `verified` counts as unverified, which is the honest default for 
 - **Update in the same change.** A pull request that changes behaviour updates the page that describes it. A page nobody updates is deleted: stale knowledge is loaded with the same confidence as fresh knowledge.
 - **Every page is in its index.** A page not listed does not exist for the agent. Adding, renaming or removing a page means editing the index in the same change.
 - **One log entry per change**, added with `tools/log_add.py` (the checker verifies the log's form, not that your change has an entry; review does): `* **Operation**: what changed and why, with a [link](page.md)` under a `## YYYY-MM-DD` heading, newest day and newest entry first. Link the one to three pages that carry the change.
-- **No harness memory.** What an agent would have remembered goes into one of the files above (ADR 0006).
+- **Repository knowledge.** Durable project knowledge goes into one of the files above (ADR 0009).
 
 ## Sources
 

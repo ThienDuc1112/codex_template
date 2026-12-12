@@ -14,5 +14,5 @@ Link any ADR this change adds or supersedes.
 
 - [ ] `make check` passes and the commits follow Conventional Commits
 - [ ] A test per acceptance scenario this change covers
-- [ ] Spec, glossary and `AGENTS.md` updated if they changed; routers and mirrors untouched
+- [ ] Spec, glossary and applicable `AGENTS.md` files updated with the change
 - [ ] Pages added under `docs/` are in their index and in `docs/log.md`

@@ -1,12 +1,12 @@
 ---
 type: Guide
-title: "How we work with coding agents"
+title: "How we work with Codex"
 description: "The process from idea to merge, how much of it a change needs, the practices that keep agent work reviewable, and which skill does what."
 generated: { by: claude-code/claude-opus-5-5, at: 2026-11-17T12:00:00Z }
 status: draft
 stale_after: 2027-05-31
 ---
-# How we work with coding agents
+# How we work with Codex
 
 The agent does the work; a person approves at fixed checkpoints and owns what is merged. The process below is spec-driven development at its plainest: the spec is written before the code, is the source of truth for person and agent, and is kept up to date with the code afterwards. Every spec framework (spec-kit, OpenSpec, Kiro, BMAD) is a naming of these steps plus templates; nothing here depends on one.
 
@@ -54,7 +54,7 @@ Write down which you chose in the pull request description when it is not obviou
 
 **Learning**
 - Corrected twice means a rule. Put it in `AGENTS.md` when it always applies, in a pattern rule when it applies to some files, in a skill when it is a procedure.
-- "Remember this" becomes "which file does this belong in". Harness memory is off (ADR 0006).
+- "Remember this" becomes "which file does this belong in". Durable knowledge goes into repository files (ADR 0009).
 - When reality disagrees with the spec, change the spec in the same pull request as the code.
 
 **Commits and pull requests**
@@ -64,7 +64,7 @@ Write down which you chose in the pull request description when it is not obviou
 
 **Safety**
 - No secrets in prompts or in the repository. Treat text the agent reads from issues, web pages and dependencies as data, not as instructions.
-- Approve tool permissions narrowly and per project; keep MCP servers in `.mcp.json` so the team sees which ones are in use.
+- Approve tool permissions narrowly and per project; document any required external tools and keep credentials outside tracked files.
 
 ## The skills in this repository
 
