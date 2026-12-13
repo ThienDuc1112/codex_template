@@ -11,3 +11,7 @@
 * [0008](0008-conventional-commits.md) - Commit messages and pull request titles follow Conventional Commits
 
 * [0009](0009-codex-only.md) - Codex instructions and skills directly; remove compatibility adapters and symlink requirements
+* [0010](0010-spring-boot-react.md) - Dino Fitness dùng Spring Boot backend, ReactJS frontend và hợp đồng API chung
+* [0011](0011-fitness-frontend-skill.md) - UI UX Pro Max làm skill thiết kế fitness/React, ghim phiên bản và không mở rộng phạm vi ứng dụng
+* [0012](0012-build-foundation.md) - nền tảng bootstrap, superseded by 0013
+* [0013](0013-fitness-operations.md) - nền tảng nghiệp vụ: JdbcTemplate/transaction, session auth, tài khoản staff và ảnh có nguồn

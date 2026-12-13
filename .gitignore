@@ -1,6 +1,24 @@
 .env
 .env.*
+!.env.example
 .scratch/
 __pycache__/
 apm_modules/
 .DS_Store
+
+# Spring Boot and Java build output
+backend/target/
+backend/build/
+backend/.gradle/
+
+# React dependencies and generated output
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+
+# Local IDE settings
+.idea/
+*.iml

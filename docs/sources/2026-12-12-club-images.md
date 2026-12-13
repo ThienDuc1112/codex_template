@@ -1,0 +1,12 @@
+---
+type: Source
+title: "Ảnh Dino Fitness do người dùng cung cấp"
+description: "Ba đường dẫn ảnh nhận từ người dùng, nguyên văn liên kết; provenance file nhận được ở frontend/public/club/README.md."
+generated: { by: codex, at: 2026-12-12 }
+status: stable
+---
+[https://www.facebook.com/photo/?fbid=122145568904398571&set=a.122093608448398571&__tn__=%3C](https://www.facebook.com/photo/?fbid=122145568904398571&set=a.122093608448398571&__tn__=%3C)
+
+[https://scontent.fdad1-2.fna.fbcdn.net/v/t39.30808-6/914306272_122205584594398571_1566591241451803566_n.jpg?stp=c0.171.1529.1529a_dst-jpg_tt6&cstp=mx1529x1529&ctp=s206x206&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=5khQ0c43PFgQ7kNvwFQRjSy&_nc_oc=Ado_RXG-yLHwKYqF9Ri7RsIxT4f9eYOaXf67_Pz67Lf2u3enaV7bOAPpW3KAruyfKzBTFKdogcknNAsK3MXvW8k7&_nc_zt=23&_nc_ht=scontent.fdad1-2.fna&_nc_gid=6A2stnOg_vWe-vMiIeIdtA&_nc_ss=7b3a8&oh=00_AQWjks4VG4q561_rO8jndJYkOdf6mAGUUwRt1OVZfplrjg&oe=6B23439F](https://scontent.fdad1-2.fna.fbcdn.net/v/t39.30808-6/914306272_122205584594398571_1566591241451803566_n.jpg?stp=c0.171.1529.1529a_dst-jpg_tt6&cstp=mx1529x1529&ctp=s206x206&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=714c7a&_nc_ohc=5khQ0c43PFgQ7kNvwFQRjSy&_nc_oc=Ado_RXG-yLHwKYqF9Ri7RsIxT4f9eYOaXf67_Pz67Lf2u3enaV7bOAPpW3KAruyfKzBTFKdogcknNAsK3MXvW8k7&_nc_zt=23&_nc_ht=scontent.fdad1-2.fna&_nc_gid=6A2stnOg_vWe-vMiIeIdtA&_nc_ss=7b3a8&oh=00_AQWjks4VG4q561_rO8jndJYkOdf6mAGUUwRt1OVZfplrjg&oe=6B23439F)
+
+[https://scontent.fdad1-4.fna.fbcdn.net/v/t39.30808-6/914893266_122205375788398571_7378306001734065582_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s206x206&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=suqr-4SNNLQQ7kNvwGU3ShZ&_nc_oc=Adqt9e1MIVp4FuRp3JHC5WkpSVzhYta2SGVrMy1NpHHZ6JNIjLd60ROXvj4-SjCoWfWJimLdOaQqo-EbTyJND5LX&_nc_zt=23&_nc_ht=scontent.fdad1-4.fna&_nc_gid=EFDzsGgj-0LCykulaikc_g&_nc_ss=7b3a8&oh=00_AQVSw-s3BKvfO998v1JMm7lnrNgE3lsycnabypWwL5CzpQ&oe=6B232FE5](https://scontent.fdad1-4.fna.fbcdn.net/v/t39.30808-6/914893266_122205375788398571_7378306001734065582_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s206x206&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=suqr-4SNNLQQ7kNvwGU3ShZ&_nc_oc=Adqt9e1MIVp4FuRp3JHC5WkpSVzhYta2SGVrMy1NpHHZ6JNIjLd60ROXvj4-SjCoWfWJimLdOaQqo-EbTyJND5LX&_nc_zt=23&_nc_ht=scontent.fdad1-4.fna&_nc_gid=EFDzsGgj-0LCykulaikc_g&_nc_ss=7b3a8&oh=00_AQVSw-s3BKvfO998v1JMm7lnrNgE3lsycnabypWwL5CzpQ&oe=6B232FE5)

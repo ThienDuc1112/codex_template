@@ -1,9 +1,10 @@
 # Agent Package Manager manifest. `apm install` deploys the skills below into the
 # .agents/skills/ folder and writes apm.lock.yaml; both are committed, so a clone works without APM.
 # Codex uses .agents/skills directly. AGENTS.md is maintained by hand; avoid `apm compile`. Update the pin with care: the skills' paths and file names move upstream.
-name: agentic-repo-template
+# ui-ux-pro-max is vendored separately by Codex skill-installer; see its UPSTREAM.md.
+name: dino-fitness
 version: 0.2.0
-description: Repository layout for Codex
+description: Dino Fitness website planning with Spring Boot and ReactJS
 targets:
   - agent-skills
 dependencies:
